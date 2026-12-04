@@ -331,6 +331,13 @@
      HERO INTRO
      ========================================================= */
   function heroIntro() {
+    // Home: hero "Ronda" tem entrada própria (js/hero.js)
+    if (window.SekronHero) {
+      gsap.set(header, { visibility: "visible" });
+      gsap.from(header, { y: -20, opacity: 0, duration: 1, ease: "expo.out" });
+      window.SekronHero.intro();
+      return;
+    }
     const words = $$(".hero-title .w");
     const items = $$("[data-hero]");
     // listas (e não seletores): páginas sem foto no topo, como Contato, não geram avisos
@@ -477,5 +484,5 @@
   });
 
   // Foto do hero com leve parallax ao rolar (como antes)
-  gsap.to("#heroMedia > img", { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  if ($("#heroMedia")) gsap.to("#heroMedia > img", { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 })();

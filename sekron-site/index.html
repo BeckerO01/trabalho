@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/logo.png">
   <link rel="stylesheet" href="css/style.css?v=20261125b">
+  <link rel="stylesheet" href="css/hero.css?v=20261204">
   <script>
     (function () {
       var root = document.documentElement;
@@ -94,50 +95,53 @@
   </header>
 
   <main>
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="topo">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="hero-eyebrow" data-hero><span class="eyebrow-line"></span>Segurança patrimonial em Curitiba e região</p>
+    <!-- ============ HERO "RONDA" ============ -->
+    <section class="xhero" id="topo" aria-labelledby="xhTitle">
+      <div class="xh-grid" aria-hidden="true"></div>
+      <div class="xh-glow" aria-hidden="true"></div>
+      <div class="xh-grain" aria-hidden="true"></div>
 
-          <h1 class="hero-title" id="heroTitle">
-            <span class="line"><span class="w">Nossa família</span></span>
-            <span class="line"><span class="w">cuidando da <span class="gold-text">sua.</span></span></span>
-          </h1>
+      <p class="xh-side xh-side--l" data-xh>Desde <b>2003</b> · Curitiba / PR</p>
+      <p class="xh-side xh-side--r" data-xh>Autorizada pela <b>Polícia Federal</b></p>
 
-          <p class="hero-lead" data-hero>
-            Há 23 anos, o Grupo Sekron protege empresas, condomínios e famílias com vigilância, portaria e monitoramento 24 horas, feitos por equipes treinadas e de confiança.
-          </p>
-
-          <div class="hero-ctas" data-hero>
-            <a href="https://wa.me/554198750995" class="btn btn--gold btn--lg" target="_blank" rel="noopener">
-              Solicitar orçamento
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="#servicos" class="btn btn--ghost btn--lg">Conheça os serviços</a>
+      <div class="xh-stage">
+        <figure class="xh-cam" id="xhCam">
+          <div class="xh-cam-inner">
+            <img class="xh-img xh-img--base" src="assets/img/hero-vigilante.jpg" alt="Vigilante do Grupo Sekron em ronda num condomínio residencial" fetchpriority="high" width="750" height="1000">
+            <img class="xh-img xh-img--lit" src="assets/img/hero-vigilante.jpg" alt="" aria-hidden="true" width="750" height="1000">
+            <span class="xh-scan" aria-hidden="true"></span>
+            <span class="xh-reticle" aria-hidden="true"></span>
           </div>
+          <span class="xh-corner xh-corner--tl" aria-hidden="true"></span>
+          <span class="xh-corner xh-corner--tr" aria-hidden="true"></span>
+          <span class="xh-corner xh-corner--bl" aria-hidden="true"></span>
+          <span class="xh-corner xh-corner--br" aria-hidden="true"></span>
+          <div class="xh-hud xh-hud--tl" aria-hidden="true"><i class="xh-rec"></i>REC · CAM 01</div>
+          <div class="xh-hud xh-hud--tr" id="xhClock" aria-hidden="true">00:00:00</div>
+          <div class="xh-hud xh-hud--bl" aria-hidden="true">25°25′S 49°16′O</div>
+          <div class="xh-hud xh-hud--br" aria-hidden="true">● Ao vivo</div>
+        </figure>
 
-          <ul class="hero-trust" data-hero>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Autorizada pela Polícia Federal</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Central de monitoramento 24h</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Equipes próprias e treinadas</li>
-          </ul>
-        </div>
+        <h1 class="xh-title" id="xhTitle" aria-label="Nossa família cuidando da sua.">
+          <span class="xh-row xh-row--1" aria-hidden="true"><span class="xh-split">Nossa família</span></span>
+          <span class="xh-row xh-row--2" aria-hidden="true"><span class="xh-split">cuidando da</span> <em class="xh-split">sua.</em></span>
+        </h1>
       </div>
 
-      <div class="hero-media" id="heroMedia">
-        <img src="assets/img/hero-vigilante.jpg" alt="Vigilante do Grupo Sekron em ronda num condomínio residencial" fetchpriority="high" width="750" height="1000">
-        <div class="hero-card" id="heroCard">
-          <div class="avatars">
-            <img src="assets/img/depoimentos/jefferson-ferreira.png" alt="">
-            <img src="assets/img/depoimentos/carolina-colin.png" alt="">
-            <img src="assets/img/depoimentos/allana-almeida.png" alt="">
-            <img src="assets/img/depoimentos/tassi-almeida.png" alt="">
-          </div>
-          <div>
-            <strong><span data-count="1589">1.589</span> clientes</strong>
-            <span>confiam na Sekron</span>
-          </div>
+      <div class="container xh-bottom">
+        <p class="xh-lead" data-xh>Há <strong>23 anos</strong> protegendo empresas, condomínios e famílias com vigilância, portaria e monitoramento <strong>24 horas</strong>.</p>
+        <div class="xh-ctas" data-xh>
+          <a href="https://wa.me/554198750995" class="btn btn--gold btn--lg" target="_blank" rel="noopener" data-magnet>
+            Solicitar orçamento
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#servicos" class="btn btn--ghost btn--lg" data-magnet>Conheça os serviços</a>
+        </div>
+        <div class="xh-meta" data-xh>
+          <div class="xh-stat"><strong><span data-count="1589">1.589</span></strong><span>Clientes protegidos</span></div>
+          <a href="#sobre" class="xh-scroll" aria-label="Rolar para a próxima seção">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -419,6 +423,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/main.js?v=20261125b"></script>
+  <script src="js/hero.js?v=20261204"></script>
+  <script src="js/main.js?v=20261204"></script>
 </body>
 </html>
