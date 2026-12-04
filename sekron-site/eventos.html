@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventos | Grupo Sekron</title>
+  <meta name="description" content="Eventos do Grupo Sekron com a equipe: Outubro Rosa, Maio Amarelo e Natal. Cuidar de quem cuida faz parte do nosso trabalho.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/eventos/maio-amarelo.jpg">
+  <link rel="stylesheet" href="css/style.css?v=20261125b">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      // Marca que o JS está ativo (esconde elementos até a animação).
+      root.classList.add('js', 'is-loading');
+
+      // Preloader só na 1ª visita. Quem já visitou começa com ele invisível;
+      // o main.js só o mostra se o site ainda estiver carregando.
+      try { if (localStorage.getItem('sekron_visitou')) root.classList.add('returning'); } catch (e) {}
+
+      // ?loader na URL força o preloader aparecer (para revisar), mesmo para quem já visitou
+      if (/[?&]loader=/.test(location.search)) root.setAttribute('data-loader-forced', '');
+
+      // Ao atualizar a página, sempre começa no topo (hero), sem restaurar rolagem nem âncora (#servicos etc.).
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.__sekronHash = location.hash; // guardado antes de limpar (a página Contato usa para abrir a aba certa)
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      window.scrollTo(0, 0);
+      window.addEventListener('beforeunload', function () { window.scrollTo(0, 0); });
+
+      // Enquanto o loader aparece, bloqueia roda do mouse, toque e teclas de rolagem.
+      var keys = { ' ': 1, PageUp: 1, PageDown: 1, End: 1, Home: 1, ArrowUp: 1, ArrowDown: 1, ArrowLeft: 1, ArrowRight: 1 };
+      function block(e) {
+        if (!root.classList.contains('is-loading')) return;
+        if (e.type === 'keydown' && !keys[e.key]) return;
+        e.preventDefault();
+      }
+      window.addEventListener('wheel', block, { passive: false });
+      window.addEventListener('touchmove', block, { passive: false });
+      window.addEventListener('keydown', block);
+
+      // Libera a rolagem (chamado pelo main.js quando o loader termina).
+      window.__sekronUnlock = function () {
+        window.scrollTo(0, 0);
+        root.classList.remove('is-loading');
+        if (document.body) document.body.classList.remove('is-loading');
+      };
+
+      // Garante saída do preloader se algo falhar.
+      window.__sekronFailsafe = setTimeout(function () {
+        root.classList.remove('js');
+        window.__sekronUnlock();
+        var p = document.getElementById('preloader'); if (p) p.remove();
+      }, 9000);
+    })();
+  </script>
+</head>
+<body class="is-loading page-inner">
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="Grupo Sekron, página inicial">
+        <img src="assets/img/logo.png" alt="Grupo Sekron" class="brand-logo" id="brandLogo" width="52" height="52">
+        <span class="brand-text">GRUPO<strong>SEKRON</strong></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="/">Home</a>
+        <a href="/quem-somos">Quem Somos</a>
+        <a href="/servicos">Serviços</a>
+        <a href="/eventos" class="is-active">Eventos</a>
+        <a href="/contato">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://app.gruposekron.com/" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">Área do cliente</a>
+        <a href="https://wa.me/554198750995" class="btn btn--gold btn--sm" target="_blank" rel="noopener">Orçamento</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ TOPO DA PÁGINA ============ -->
+    <section class="hero hero--page" id="topo">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-hero><span class="eyebrow-line"></span>Eventos</p>
+
+          <h1 class="hero-title" id="heroTitle">
+            <span class="line"><span class="w">Cuidamos de</span></span>
+            <span class="line"><span class="w">quem cuida</span></span>
+            <span class="line"><span class="w"><span class="gold-text">de você.</span></span></span>
+          </h1>
+
+          <p class="hero-lead" data-hero>
+            No Grupo Sekron, cuidar da equipe faz parte do trabalho. Conheça as ações que reúnem os nossos colaboradores ao longo do ano.
+          </p>
+
+          <div class="hero-ctas" data-hero>
+            <a href="#eventos" class="btn btn--gold btn--lg">
+              Ver os eventos
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="/contato#vagas" class="btn btn--ghost btn--lg">Trabalhe conosco</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media" id="heroMedia">
+        <img src="assets/img/eventos/maio-amarelo.jpg" alt="Equipe do Grupo Sekron reunida em frente à sede no Maio Amarelo" fetchpriority="high" width="750" height="1000">
+        <div class="hero-card" id="heroCard">
+          <div class="qs-card-num">4</div>
+          <div>
+            <strong>eventos com a equipe</strong>
+            <span>saúde, trânsito e celebração</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EVENTOS ============ -->
+    <section class="section block section--light ev" id="eventos">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker" data-reveal>Nossas ações</span>
+          <h2 class="h2" data-reveal>Momentos que fortalecem<br><span class="gold-text">a nossa família.</span></h2>
+        </div>
+
+        <div class="ev-list">
+          <!-- 01 -->
+          <article class="ev-row">
+            <div class="ev-media" data-reveal>
+              <span class="ev-index" aria-hidden="true">01</span>
+              <div class="ev-img" data-zoom><img src="assets/img/eventos/outubro-rosa-2-edicao.jpg" alt="Colaboradoras da Sekron reunidas, vestidas de rosa, no Outubro Rosa 2022" loading="lazy"></div>
+            </div>
+            <div class="ev-copy">
+              <div class="ev-meta" data-reveal><span class="ev-chip ev-chip--rosa">Outubro Rosa</span><span class="ev-chip">2.ª edição · 22/10/2022</span></div>
+              <h3 data-reveal>O que desafia, te transforma.</h3>
+              <p data-reveal>Na segunda edição, realizada na nossa filial do Hauer, convidamos representantes da área da saúde mental para falar sobre os aspectos psicológicos enfrentados durante a doença e sobre a importância das nossas colaboradoras no bem-estar social.</p>
+              <p data-reveal>Com coffee break, bingo com brindes e mimos, reunimos as nossas guerreiras da portaria, do administrativo e do monitoramento em um momento de descontração e troca de vivências.</p>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="ev-row">
+            <div class="ev-media" data-reveal>
+              <span class="ev-index" aria-hidden="true">02</span>
+              <div class="ev-img" data-zoom><img src="assets/img/eventos/outubro-rosa-1-edicao.jpg" alt="Bolo rosa com topo Outubro Rosa Cuide-se no evento da Sekron" loading="lazy"></div>
+            </div>
+            <div class="ev-copy">
+              <div class="ev-meta" data-reveal><span class="ev-chip ev-chip--rosa">Outubro Rosa</span><span class="ev-chip">1.ª edição · 16/10/2021</span></div>
+              <h3 data-reveal>Um toque de amor.</h3>
+              <p data-reveal>A primeira edição do nosso Outubro Rosa, mês da conscientização sobre o câncer de mama e do colo do útero, reuniu as colaboradoras do facilities em um coffee break com troca de experiências e informações sobre prevenção, mediado pela nossa equipe de D.H.O.</p>
+              <p data-reveal>Uma oportunidade de conhecer melhor a nossa equipe e criar um momento de descontração e partilha.</p>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="ev-row">
+            <div class="ev-media" data-reveal>
+              <span class="ev-index" aria-hidden="true">03</span>
+              <div class="ev-img" data-zoom><img src="assets/img/eventos/maio-amarelo.jpg" alt="Equipes Delta e Alfa da Sekron em frente à sede" loading="lazy"></div>
+            </div>
+            <div class="ev-copy">
+              <div class="ev-meta" data-reveal><span class="ev-chip ev-chip--amarelo">Maio Amarelo</span><span class="ev-chip">1.ª edição</span></div>
+              <h3 data-reveal>No trânsito, o sentido é a vida.</h3>
+              <p data-reveal>Com foco em prevenção e conscientização, promovemos um encontro com as nossas equipes Delta e Alfa, trazendo informações e incentivo ao autocuidado no trânsito.</p>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="ev-row">
+            <div class="ev-media" data-reveal>
+              <span class="ev-index" aria-hidden="true">04</span>
+              <div class="ev-img" data-zoom><img src="assets/img/eventos/natal.jpg" alt="Papai e Mamãe Noel ao lado das viaturas da Sekron" loading="lazy"></div>
+            </div>
+            <div class="ev-copy">
+              <div class="ev-meta" data-reveal><span class="ev-chip ev-chip--natal">Natal</span><span class="ev-chip">1.ª edição</span></div>
+              <h3 data-reveal>Natal Sekron.</h3>
+              <p data-reveal>Papai e Mamãe Noel ao lado da frota Sekron para celebrar o fim do ano com a nossa equipe.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FRASE ============ -->
+    <section class="section block ev-statement" id="frase">
+      <div class="container">
+        <img src="assets/img/logo.png" alt="" width="72" height="72" loading="lazy" data-reveal>
+        <p class="ev-big" data-reveal>Nossa família<br><span class="gold-text">cuidando da sua.</span></p>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section cta block section--light" id="contato">
+      <div class="container cta-inner">
+        <div class="cta-copy">
+          <span class="kicker" data-reveal>Contato</span>
+          <h2 class="h2" data-reveal>Fale com um<br><span class="gold-text">especialista Sekron.</span></h2>
+          <p data-reveal>Orçamentos, vagas de emprego ou outros assuntos: escolha o canal e a nossa equipe responde rápido.</p>
+          <a href="tel:+554133441642" class="cta-phone" data-reveal>(41) 3344-1642</a>
+        </div>
+        <ul class="cta-list" data-reveal>
+          <li>
+            <a href="https://wa.me/554198750995" target="_blank" rel="noopener" class="cta-row">
+              <span class="cta-num">01</span>
+              <span class="cta-text"><strong>Pedir orçamento</strong><span>Atendimento direto pelo WhatsApp</span></span>
+              <span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="/contato#vagas" class="cta-row">
+              <span class="cta-num">02</span>
+              <span class="cta-text"><strong>Trabalhe conosco</strong><span>Vagas abertas e envio de currículo</span></span>
+              <span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="/contato#outros" class="cta-row">
+              <span class="cta-num">03</span>
+              <span class="cta-text"><strong>Outros assuntos</strong><span>Administrativo, imprensa e ouvidoria</span></span>
+              <span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer block">
+    <!-- Colunas -->
+    <div class="container f-main">
+      <div class="f-brand">
+        <a href="/" class="f-logo" aria-label="Grupo Sekron, página inicial">
+          <img src="assets/img/logo.png" alt="Grupo Sekron" width="72" height="72" loading="lazy">
+          <span>GRUPO<strong>SEKRON</strong></span>
+        </a>
+        <p>Há 23 anos, nossa família cuidando da sua. Segurança patrimonial, portaria, monitoramento e limpeza para empresas e condomínios de Curitiba e região.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/gruposekronseg/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/gruposekron" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+          <a href="https://www.linkedin.com/company/69454421/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+        </div>
+      </div>
+
+      <nav class="f-col" aria-label="Navegação do rodapé">
+        <h4>Navegação</h4>
+        <a href="/">Home</a>
+        <a href="/quem-somos">Quem Somos</a>
+        <a href="/servicos">Serviços</a>
+        <a href="/eventos">Eventos</a>
+        <a href="/contato">Contato</a>
+        <a href="/contato#vagas">Trabalhe conosco</a>
+        <a href="https://app.gruposekron.com/" target="_blank" rel="noopener">Área do cliente <span class="f-ext">↗</span></a>
+      </nav>
+
+      <nav class="f-col" aria-label="Serviços">
+        <h4>Serviços</h4>
+        <a href="/servicos/portaria-remota">Portaria remota</a>
+        <a href="/servicos/identificacao-facial">Identificação facial</a>
+        <a href="/servicos/monitoramento-24-horas">Monitoramento 24h</a>
+        <a href="/servicos/vigilancia-armada">Vigilância armada</a>
+        <a href="/servicos/portaria">Portaria 24h</a>
+        <a href="/servicos/vigia-ronda">Vigia e ronda</a>
+        <a href="/servicos/software-condominial">Software condominial</a>
+        <a href="/servicos/limpeza-e-conservacao">Limpeza e conservação</a>
+      </nav>
+
+      <div class="f-col f-contact">
+        <h4>Contato</h4>
+        <span class="f-label">Telefone</span>
+        <a href="tel:+554133441642" class="f-big">(41) 3344-1642</a>
+        <span class="f-label">WhatsApp</span>
+        <a href="https://wa.me/554198750995" target="_blank" rel="noopener" class="f-big">(41) 99875-0995</a>
+        <span class="f-status"><span class="live-dot"></span>Central 24h online agora</span>
+        <span class="f-label f-label--gap">Bases</span>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Vicente%20Costa%2055%20Alto%20Boqueir%C3%A3o%20Curitiba%20PR" target="_blank" rel="noopener" class="f-addr"><strong>Boqueirão</strong>Rua Vicente Costa, 55</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Oliveira%20Viana%20932%20Hauer%20Curitiba%20PR" target="_blank" rel="noopener" class="f-addr"><strong>Hauer</strong>Rua Oliveira Viana, 932</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Grupo Sekron. Todos os direitos reservados.</span>
+      <span class="f-legal"><a href="#">Política de Privacidade</a><a href="#">Termos de Serviço</a></span>
+      <button type="button" class="f-top" id="toTop">Voltar ao topo <span aria-hidden="true">↑</span></button>
+    </div>
+
+    <!-- Espaço onde o brilho dourado "pousa" no fim da página; a marca aparece recortada contra a luz -->
+    <div class="f-glow-space" aria-hidden="true">
+      <div class="f-wordmark">SEKRON</div>
+    </div>
+    <!-- Brilho preso ao rodapé da tela; sobe conforme a rolagem chega ao fim (desenhado pelo main.js) -->
+    <div class="f-glow" id="fGlow" aria-hidden="true"></div>
+  </footer>
+
+  <a href="https://wa.me/554198750995" class="wa-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.1z" fill="currentColor" stroke="none"/></svg>
+  </a>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js?v=20261125b"></script>
+</body>
+</html>

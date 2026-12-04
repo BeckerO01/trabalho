@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada | Grupo Sekron</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#07080a">
+  <!-- Caminhos absolutos: esta página pode ser servida em qualquer URL do site -->
+  <link rel="icon" href="/assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080a; --text: #f3f1ea; --muted: #9b998f;
+      --gold: #fabe21; --gold-2: #d4a630; --gold-3: #ffdd7a;
+      --f-display: "Space Grotesk", system-ui, sans-serif;
+      --f-body: "Inter", system-ui, sans-serif;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --lx: 30%; --ly: 45%;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: var(--f-body); -webkit-font-smoothing: antialiased;
+      overflow: hidden; /* a página inteira cabe em uma tela, sem rolagem */
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; max-width: 1240px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 48px; height: 48px; object-fit: contain; }
+    .brand span { font-family: var(--f-display); font-size: 11px; letter-spacing: .3em; color: var(--muted); line-height: 1.1; display: flex; flex-direction: column; }
+    .brand strong { font-size: 17px; letter-spacing: .12em; color: var(--text); }
+
+    .page { height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 76px 24px 28px; position: relative; overflow: hidden; }
+
+    /* Cena noturna (altura baseada na tela para tudo caber em 100vh) */
+    .scene { position: relative; width: 100%; max-width: 1000px; margin: 0 auto; height: clamp(190px, 40vh, 380px); flex-shrink: 0; }
+    .ground { position: absolute; left: -10%; right: -10%; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(250,190,33,.35), transparent); }
+
+    /* 404 no escuro, revelado pela lanterna */
+    .digits {
+      position: absolute; left: 0; right: 32%; top: 50%; transform: translateY(-50%);
+      font-family: var(--f-display); font-weight: 700; text-align: center;
+      font-size: clamp(90px, min(20vw, 30vh), 260px); line-height: 1; letter-spacing: -.06em;
+      user-select: none; pointer-events: none;
+    }
+    .digits span { display: block; }
+    .digits--dark { color: #111317; -webkit-text-stroke: 1px rgba(255,255,255,.04); }
+    .digits--lit {
+      background: linear-gradient(160deg, var(--gold-3), var(--gold) 45%, var(--gold-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      -webkit-mask-image: radial-gradient(circle 150px at var(--lx) var(--ly), #000 35%, transparent 75%);
+      mask-image: radial-gradient(circle 150px at var(--lx) var(--ly), #000 35%, transparent 75%);
+    }
+    .glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle 220px at calc(var(--lx) * .6 + 20%) var(--ly), rgba(255,221,122,.10), transparent 70%);
+    }
+
+    .beam {
+      position: absolute; left: 0; top: 0; height: 160px; margin-top: -80px;
+      transform-origin: 0 50%; pointer-events: none;
+      clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%);
+      background: linear-gradient(90deg, rgba(255,235,170,.55), rgba(255,221,122,.12) 70%, rgba(255,221,122,0));
+      filter: blur(2px);
+      mix-blend-mode: screen;
+    }
+
+    /* Vigilante */
+    /* largura limitada pela altura da tela: o vigilante (proporção 300x420) sempre cabe na cena */
+    .guard { position: absolute; right: 2%; bottom: 0; width: clamp(110px, min(24vw, 27vh), 250px); overflow: visible; }
+    .guard .body { animation: breathe 3.2s ease-in-out infinite; transform-origin: 150px 400px; }
+    .guard .eyes { animation: blink 4.5s infinite; transform-origin: 150px 98px; }
+    @keyframes breathe { 50% { transform: translateY(-2px) scaleY(1.008); } }
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+    .q { font-family: var(--f-display); font-weight: 700; fill: var(--gold); opacity: 0; animation: q 3.5s ease-in-out infinite; }
+    .q--2 { animation-delay: 1.2s; }
+    @keyframes q { 0% { opacity: 0; transform: translateY(6px); } 20%, 60% { opacity: 1; transform: translateY(0); } 80%, 100% { opacity: 0; transform: translateY(-8px); } }
+
+    /* Texto */
+    .copy { text-align: center; max-width: 560px; margin: clamp(16px, 3.5vh, 36px) auto 0; flex-shrink: 0; }
+    .tag { display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    .tag::before, .tag::after { content: ""; width: 24px; height: 2px; background: var(--gold); border-radius: 2px; }
+    h1 { font-family: var(--f-display); font-size: clamp(24px, min(3.6vw, 4.6vh), 42px); line-height: 1.08; letter-spacing: -.03em; margin: 12px 0 10px; }
+    p { color: rgba(243,241,234,.7); font-size: clamp(14.5px, 2vh, 17px); line-height: 1.55; margin: 0 0 clamp(16px, 3vh, 28px); }
+    .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 50px; padding: 0 26px; border-radius: 999px; font-family: var(--f-display); font-weight: 600; font-size: 15.5px; border: 1px solid transparent; transition: transform .4s var(--ease), border-color .3s, color .3s, box-shadow .4s; }
+    .btn--gold { background: var(--gold); color: #111; box-shadow: 0 10px 30px -10px rgba(250,190,33,.6); }
+    .btn--gold:hover { transform: translateY(-2px); }
+    .btn--ghost { border-color: rgba(255,255,255,.18); }
+    .btn--ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    @media (max-width: 640px) {
+      .digits { right: 30%; font-size: min(24vw, 26vh); }
+      .guard { width: min(32vw, 27vh); right: 0; }
+      .btn { flex: 1 1 100%; height: 46px; }
+      .brand span { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a href="/" class="brand" aria-label="Grupo Sekron, página inicial">
+      <img src="/assets/img/logo.png" alt="Grupo Sekron">
+      <span>GRUPO<strong>SEKRON</strong></span>
+    </a>
+  </header>
+
+  <main class="page">
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="digits digits--dark"><span>404</span></div>
+      <div class="digits digits--lit"><span>404</span></div>
+      <div class="beam" id="beam"></div>
+      <div class="ground"></div>
+
+      <!-- Vigilante Sekron com lanterna -->
+      <svg class="guard" id="guard" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="150" cy="410" rx="95" ry="8" fill="#000" opacity=".5"/>
+        <text class="q" x="214" y="40" font-size="34">?</text>
+        <text class="q q--2" x="240" y="70" font-size="24">?</text>
+
+        <g class="body">
+          <!-- Pernas e botas -->
+          <rect x="112" y="268" width="36" height="122" rx="10" fill="#1b1d22"/>
+          <rect x="152" y="268" width="36" height="122" rx="10" fill="#1b1d22"/>
+          <path d="M150 272v110" stroke="#111216" stroke-width="2"/>
+          <rect x="102" y="378" width="48" height="24" rx="9" fill="#0b0c0e"/>
+          <rect x="150" y="378" width="48" height="24" rx="9" fill="#0b0c0e"/>
+
+          <!-- Braço direito (abaixado) -->
+          <path d="M190 150 C206 170 214 210 214 250" stroke="#15171b" stroke-width="26" stroke-linecap="round" fill="none"/>
+          <rect x="203" y="168" width="18" height="6" rx="2" fill="#fabe21" transform="rotate(62 212 171)"/>
+          <circle cx="214" cy="258" r="12" fill="#c98f63"/>
+
+          <!-- Tronco / jaqueta -->
+          <path d="M106 142 Q150 128 194 142 L206 280 Q150 292 94 280 Z" fill="#15171b"/>
+          <path d="M120 146 L150 196 L180 146" fill="none" stroke="#0b0c0e" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M150 196 V282" stroke="#24272d" stroke-width="2"/>
+          <!-- Logo Sekron no peito -->
+          <image href="/assets/img/logo.png" x="158" y="204" width="32" height="32"/>
+          <!-- Rádio no ombro -->
+          <rect x="176" y="150" width="12" height="20" rx="3" fill="#0b0c0e"/>
+          <path d="M182 150 v-12" stroke="#0b0c0e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="182" cy="164" r="1.6" fill="#35d07f"/>
+          <!-- Cinto -->
+          <rect x="97" y="262" width="106" height="14" rx="3" fill="#0b0c0e"/>
+          <rect x="142" y="263" width="16" height="12" rx="2" fill="#fabe21"/>
+
+          <!-- Pescoço e cabeça -->
+          <g id="head" style="transform-origin:150px 130px">
+            <rect x="139" y="114" width="22" height="22" rx="6" fill="#b97f55"/>
+            <circle cx="117" cy="98" r="7" fill="#c98f63"/>
+            <circle cx="183" cy="98" r="7" fill="#c98f63"/>
+            <circle cx="150" cy="94" r="33" fill="#d9a67c"/>
+            <!-- Sobrancelhas (concentrado) -->
+            <path d="M129 84 L145 87" stroke="#3a2a20" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M155 87 L171 84" stroke="#3a2a20" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Olhos -->
+            <g class="eyes">
+              <g id="pupils">
+                <circle cx="138" cy="96" r="4" fill="#1a1410"/>
+                <circle cx="162" cy="96" r="4" fill="#1a1410"/>
+              </g>
+            </g>
+            <!-- Nariz, bigode, boca -->
+            <path d="M150 99 q-4 8 0 10" stroke="#b97f55" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M136 114 Q150 106 164 114 Q150 112 136 114 Z" fill="#3a2a20" stroke="#3a2a20" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M144 120 Q150 122 156 120" stroke="#8a5a3c" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Quepe -->
+            <path d="M114 76 Q116 46 150 44 Q184 46 186 76 Z" fill="#15171b"/>
+            <rect x="113" y="70" width="74" height="10" rx="2" fill="#0b0c0e"/>
+            <rect x="113" y="73" width="74" height="2.5" fill="#fabe21"/>
+            <path d="M150 52 l7 3 v7 c0 5-3 8-7 10 c-4-2-7-5-7-10 v-7 z" fill="#fabe21"/>
+            <path d="M110 80 Q150 92 190 80 L194 85 Q150 102 106 85 Z" fill="#050506"/>
+          </g>
+
+          <!-- Braço esquerdo com lanterna (gira em direção ao alvo) -->
+          <g id="arm" style="transform-origin:110px 152px">
+            <path d="M112 150 L44 168" stroke="#15171b" stroke-width="26" stroke-linecap="round"/>
+            <rect x="74" y="150" width="6" height="18" rx="2" fill="#fabe21" transform="rotate(-15 77 159)"/>
+            <rect x="-2" y="161" width="36" height="16" rx="4" fill="#2b2e35"/>
+            <rect x="-16" y="157" width="16" height="24" rx="3" fill="#3a3e46"/>
+            <rect x="-18" y="159" width="4" height="20" rx="2" fill="#ffeaa8"/>
+            <circle id="tip" cx="-18" cy="169" r="1" fill="none"/>
+            <circle cx="36" cy="170" r="12" fill="#c98f63"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="copy">
+      <span class="tag">Erro 404</span>
+      <h1>Procuramos em todo o perímetro…</h1>
+      <p>…mas esta página não está aqui. Ela pode ter mudado de endereço ou nunca ter existido. Que tal voltar para um lugar seguro?</p>
+      <div class="ctas">
+        <a href="/" class="btn btn--gold">
+          Voltar para a home
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="https://wa.me/554198750995" class="btn btn--ghost" target="_blank" rel="noopener">Falar com a Sekron</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const scene = document.getElementById('scene');
+      const beam = document.getElementById('beam');
+      const arm = document.getElementById('arm');
+      const head = document.getElementById('head');
+      const pupils = document.getElementById('pupils');
+      const tip = document.getElementById('tip');
+      const lit = document.querySelector('.digits--lit');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const BASE = Math.atan2(168 - 150, 44 - 112) * 180 / Math.PI; // ângulo do braço desenhado
+      let target = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
+
+      function autoTarget(time) {
+        // a lanterna "varre" o 404 de um lado para o outro
+        const r = lit.getBoundingClientRect(), s = scene.getBoundingClientRect();
+        return {
+          x: r.left - s.left + r.width * (0.5 + 0.42 * Math.sin(time * 0.0007)),
+          y: r.top - s.top + r.height * (0.5 + 0.18 * Math.sin(time * 0.0016)),
+        };
+      }
+
+      // A lanterna só varre o 404 sozinha (não segue o mouse)
+      function frame(now) {
+        target = autoTarget(now);
+        if (!cur.x) cur = { ...target };
+        cur.x += (target.x - cur.x) * 0.08;
+        cur.y += (target.y - cur.y) * 0.08;
+
+        const s = scene.getBoundingClientRect();
+        // gira o braço em direção ao alvo (limitado)
+        const shoulder = arm.ownerSVGElement.createSVGPoint();
+        shoulder.x = 110; shoulder.y = 152;
+        const sp = shoulder.matrixTransform(arm.ownerSVGElement.getScreenCTM());
+        const ang = Math.atan2(cur.y - (sp.y - s.top), cur.x - (sp.x - s.left)) * 180 / Math.PI;
+        let delta = ang - BASE;
+        while (delta > 180) delta -= 360;
+        while (delta < -180) delta += 360;
+        delta = Math.max(-38, Math.min(30, delta));
+        arm.style.transform = `rotate(${delta}deg)`;
+        head.style.transform = `rotate(${delta * 0.15}deg)`;
+        pupils.style.transform = `translate(${-3}px, ${Math.max(-2, Math.min(2, delta * 0.08))}px)`;
+
+        // facho de luz saindo da ponta da lanterna
+        const tp = tip.getBoundingClientRect();
+        const ox = tp.left + tp.width / 2 - s.left, oy = tp.top + tp.height / 2 - s.top;
+        const len = Math.hypot(cur.x - ox, cur.y - oy) + 120;
+        const bAng = Math.atan2(cur.y - oy, cur.x - ox) * 180 / Math.PI;
+        beam.style.left = ox + 'px';
+        beam.style.top = oy + 'px';
+        beam.style.width = len + 'px';
+        beam.style.transform = `rotate(${bAng}deg)`;
+
+        // ilumina o 404 onde o facho bate
+        const lr = lit.getBoundingClientRect();
+        lit.style.setProperty('--lx', (cur.x - (lr.left - s.left)) + 'px');
+        lit.style.setProperty('--ly', (cur.y - (lr.top - s.top)) + 'px');
+        scene.style.setProperty('--lx', cur.x + 'px');
+        scene.style.setProperty('--ly', cur.y + 'px');
+
+        if (!reduce) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

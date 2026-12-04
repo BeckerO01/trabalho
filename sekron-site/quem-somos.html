@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quem Somos | Grupo Sekron</title>
+  <meta name="description" content="Conheça o Grupo Sekron: 23 anos em segurança patrimonial em Curitiba, com 1.589 clientes, 370 colaboradores e mais de 240 postos atendidos. Nossa missão, visão e valores.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/quem-somos-img.png">
+  <link rel="stylesheet" href="css/style.css?v=20261125b">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      // Marca que o JS está ativo (esconde elementos até a animação).
+      root.classList.add('js', 'is-loading');
+
+      // Preloader só na 1ª visita. Quem já visitou começa com ele invisível;
+      // o main.js só o mostra se o site ainda estiver carregando.
+      try { if (localStorage.getItem('sekron_visitou')) root.classList.add('returning'); } catch (e) {}
+
+      // ?loader na URL força o preloader aparecer (para revisar), mesmo para quem já visitou
+      if (/[?&]loader=/.test(location.search)) root.setAttribute('data-loader-forced', '');
+
+      // Ao atualizar a página, sempre começa no topo (hero), sem restaurar rolagem nem âncora (#servicos etc.).
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.__sekronHash = location.hash; // guardado antes de limpar (a página Contato usa para abrir a aba certa)
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      window.scrollTo(0, 0);
+      window.addEventListener('beforeunload', function () { window.scrollTo(0, 0); });
+
+      // Enquanto o loader aparece, bloqueia roda do mouse, toque e teclas de rolagem.
+      var keys = { ' ': 1, PageUp: 1, PageDown: 1, End: 1, Home: 1, ArrowUp: 1, ArrowDown: 1, ArrowLeft: 1, ArrowRight: 1 };
+      function block(e) {
+        if (!root.classList.contains('is-loading')) return;
+        if (e.type === 'keydown' && !keys[e.key]) return;
+        e.preventDefault();
+      }
+      window.addEventListener('wheel', block, { passive: false });
+      window.addEventListener('touchmove', block, { passive: false });
+      window.addEventListener('keydown', block);
+
+      // Libera a rolagem (chamado pelo main.js quando o loader termina).
+      window.__sekronUnlock = function () {
+        window.scrollTo(0, 0);
+        root.classList.remove('is-loading');
+        if (document.body) document.body.classList.remove('is-loading');
+      };
+
+      // Garante saída do preloader se algo falhar.
+      window.__sekronFailsafe = setTimeout(function () {
+        root.classList.remove('js');
+        window.__sekronUnlock();
+        var p = document.getElementById('preloader'); if (p) p.remove();
+      }, 9000);
+    })();
+  </script>
+</head>
+<body class="is-loading page-inner">
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="Grupo Sekron, página inicial">
+        <img src="assets/img/logo.png" alt="Grupo Sekron" class="brand-logo" id="brandLogo" width="52" height="52">
+        <span class="brand-text">GRUPO<strong>SEKRON</strong></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="/">Home</a>
+        <a href="/quem-somos" class="is-active">Quem Somos</a>
+        <a href="/servicos">Serviços</a>
+        <a href="/eventos">Eventos</a>
+        <a href="/contato">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://app.gruposekron.com/" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">Área do cliente</a>
+        <a href="https://wa.me/554198750995" class="btn btn--gold btn--sm" target="_blank" rel="noopener">Orçamento</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ TOPO DA PÁGINA ============ -->
+    <section class="hero hero--page" id="topo">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-hero><span class="eyebrow-line"></span>Quem somos</p>
+
+          <h1 class="hero-title" id="heroTitle">
+            <span class="line"><span class="w">23 anos</span></span>
+            <span class="line"><span class="w">protegendo</span></span>
+            <span class="line"><span class="w">o que é <span class="gold-text">seu.</span></span></span>
+          </h1>
+
+          <p class="hero-lead" data-hero>
+            O Grupo Sekron é especialista em segurança patrimonial e terceirização de portaria, vigias, limpeza e conservação. Criamos soluções sob medida, com foco em segurança preventiva e no cuidado com as pessoas.
+          </p>
+
+          <div class="hero-ctas" data-hero>
+            <a href="https://wa.me/554198750995" class="btn btn--gold btn--lg" target="_blank" rel="noopener">
+              Fale com a gente
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#dna" class="btn btn--ghost btn--lg">Nosso D.N.A.</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media" id="heroMedia">
+        <img src="assets/img/quem-somos-img.png" alt="Sede do Grupo Sekron com viaturas e motos da equipe" fetchpriority="high" width="826" height="826">
+        <div class="hero-card" id="heroCard">
+          <div class="qs-card-num">23</div>
+          <div>
+            <strong>anos de história</strong>
+            <span>Curitiba e região</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NÚMEROS ============ -->
+    <section class="section block section--light qs-stats" id="numeros">
+      <div class="container">
+        <div class="qs-stats-head">
+          <span class="kicker" data-reveal>Nossos números</span>
+          <h2 class="h2" data-reveal>Experiência que se mede<br><span class="gold-text">em resultados.</span></h2>
+          <p data-reveal>Com mais de 240 postos atendidos, o Grupo Sekron se destaca pela expertise em segurança patrimonial, unindo análise de dados e inteligência artificial a treinamento contínuo e recrutamento criterioso.</p>
+        </div>
+        <div class="qs-stats-grid" data-reveal>
+          <div class="qs-stat"><strong data-count="23">0</strong><span>anos de mercado</span></div>
+          <div class="qs-stat"><strong data-count="1589">0</strong><span>clientes satisfeitos</span></div>
+          <div class="qs-stat"><strong data-count="370">0</strong><span>colaboradores</span></div>
+          <div class="qs-stat"><strong><span data-count="240">0</span>+</strong><span>postos atendidos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ D.N.A. ============ -->
+    <section class="section block about" id="dna">
+      <div class="container about-inner">
+        <div class="about-media" data-reveal>
+          <div class="about-img" data-zoom>
+            <img src="assets/img/servicos/monitoramento-24-horas.jpg" alt="Operadora da central de monitoramento Sekron diante de dezenas de câmeras" loading="lazy">
+          </div>
+        </div>
+        <div class="about-copy">
+          <span class="kicker" data-reveal>D.N.A. Sekron</span>
+          <h2 class="h2" data-reveal>Muito mais que serviços.<br><span class="gold-text">Uma identidade.</span></h2>
+          <p data-reveal>Nosso D.N.A. é a nossa identidade e os nossos valores: a vivência e a tradição de uma empresa familiar, somadas à gestão da nova geração Sekron e a tecnologias cada vez mais avançadas.</p>
+          <p data-reveal>Com visão de futuro e foco no cliente, tornamos a experiência com nossos serviços cada vez mais <strong>personalizada e inovadora</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MISSÃO, VISÃO, VALORES (cartões que se empilham) ============ -->
+    <section class="section block section--light qs-mvv" id="missao">
+      <div class="container">
+        <div class="mvv-head">
+          <span class="kicker" data-reveal>O que nos guia</span>
+          <h2 class="h2" data-reveal>Três compromissos<br><span class="gold-text">em cada posto.</span></h2>
+          <p data-reveal>A forma como a Sekron trabalha, do vigilante na guarita à central 24 horas.</p>
+        </div>
+
+        <div class="mvv-stack">
+          <!-- 01 · Missão -->
+          <article class="stack-card stack-card--dark" style="--i:0">
+            <div class="sc-top">
+              <span class="sc-count">01 <i>/ 03</i></span>
+              <svg class="sc-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3"/></svg>
+            </div>
+            <h3 class="sc-word"><span>Missão.</span></h3>
+            <div class="sc-bottom">
+              <p class="sc-lead">Atender com excelência em serviços terceirizados, prestando sempre um atendimento de qualidade em cada segmento de atuação.</p>
+              <ul class="sc-tags">
+                <li>Excelência</li><li>Qualidade</li><li>Atendimento</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 02 · Visão -->
+          <article class="stack-card stack-card--gold" style="--i:1">
+            <div class="sc-top">
+              <span class="sc-count">02 <i>/ 03</i></span>
+              <svg class="sc-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24s8-14 21-14 21 14 21 14-8 14-21 14S3 24 3 24z"/><circle cx="24" cy="24" r="7"/></svg>
+            </div>
+            <h3 class="sc-word"><span>Visão.</span></h3>
+            <div class="sc-bottom">
+              <p class="sc-lead">Planejar, desenvolver e oferecer soluções em segurança que atendam e superem as expectativas de nossos clientes.</p>
+              <ul class="sc-tags">
+                <li>Planejamento</li><li>Inovação</li><li>Resultado</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 03 · Valores -->
+          <article class="stack-card stack-card--light" style="--i:2">
+            <div class="sc-top">
+              <span class="sc-count">03 <i>/ 03</i></span>
+              <svg class="sc-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 17-16 21C15 39 8 32 8 22V10z"/><path d="M17 23l5 5 9-10"/></svg>
+            </div>
+            <h3 class="sc-word"><span>Valores.</span></h3>
+            <ol class="sc-values">
+              <li><b>01</b>Altos padrões éticos e comprometimento com a segurança</li>
+              <li><b>02</b>Bem-estar de clientes e colaboradores</li>
+              <li><b>03</b>Máxima qualidade em cada serviço</li>
+              <li><b>04</b>Respeito e profissionalismo</li>
+              <li><b>05</b>Foco no cliente, com soluções personalizadas</li>
+              <li><b>06</b>Inovação e crescimento sustentável</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRADIÇÃO E TECNOLOGIA ============ -->
+    <section class="section block about" id="tradicao">
+      <div class="container about-inner about-inner--reverse">
+        <div class="about-media" data-reveal>
+          <div class="about-img" data-zoom>
+            <img src="assets/img/servicos/vigia-ronda.jpg" alt="Vigia da Sekron fazendo ronda de scooter elétrica em condomínio" loading="lazy">
+          </div>
+        </div>
+        <div class="about-copy">
+          <span class="kicker" data-reveal>Nossa fórmula</span>
+          <h2 class="h2" data-reveal>Tradição e tecnologia<br><span class="gold-text">em segurança.</span></h2>
+          <p data-reveal>A combinação de tecnologia e tradição é a fórmula de sucesso do Grupo Sekron: o equilíbrio entre a confiabilidade de longa data e a eficiência moderna.</p>
+          <p data-reveal>Abraçamos a inovação de forma cuidadosa e estratégica, atendendo às necessidades de segurança de cada cliente com excelência e mantendo viva a tradição que nos trouxe até aqui.</p>
+          <a href="/servicos" class="link-arrow" data-reveal>Conheça nossos serviços <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section cta block section--light" id="contato">
+      <div class="container cta-inner">
+        <div class="cta-copy">
+          <span class="kicker" data-reveal>Contato</span>
+          <h2 class="h2" data-reveal>Fale com um<br><span class="gold-text">especialista Sekron.</span></h2>
+          <p data-reveal>Orçamentos, vagas de emprego ou outros assuntos: escolha o canal e a nossa equipe responde rápido.</p>
+          <a href="tel:+554133441642" class="cta-phone" data-reveal>(41) 3344-1642</a>
+        </div>
+        <ul class="cta-list" data-reveal>
+          <li>
+            <a href="https://wa.me/554198750995" target="_blank" rel="noopener" class="cta-row">
+              <span class="cta-num">01</span>
+              <span class="cta-text"><strong>Pedir orçamento</strong><span>Atendimento direto pelo WhatsApp</span></span>
+              <span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="/contato#vagas" class="cta-row">
+              <span class="cta-num">02</span>
+              <span class="cta-text"><strong>Trabalhe conosco</strong><span>Vagas abertas e envio de currículo</span></span>
+              <span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="/contato#outros" class="cta-row">
+              <span class="cta-num">03</span>
+              <span class="cta-text"><strong>Outros assuntos</strong><span>Administrativo, imprensa e ouvidoria</span></span>
+              <span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer block">
+    <!-- Colunas -->
+    <div class="container f-main">
+      <div class="f-brand">
+        <a href="/" class="f-logo" aria-label="Grupo Sekron, página inicial">
+          <img src="assets/img/logo.png" alt="Grupo Sekron" width="72" height="72" loading="lazy">
+          <span>GRUPO<strong>SEKRON</strong></span>
+        </a>
+        <p>Há 23 anos, nossa família cuidando da sua. Segurança patrimonial, portaria, monitoramento e limpeza para empresas e condomínios de Curitiba e região.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/gruposekronseg/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/gruposekron" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+          <a href="https://www.linkedin.com/company/69454421/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+        </div>
+      </div>
+
+      <nav class="f-col" aria-label="Navegação do rodapé">
+        <h4>Navegação</h4>
+        <a href="/">Home</a>
+        <a href="/quem-somos">Quem Somos</a>
+        <a href="/servicos">Serviços</a>
+        <a href="/eventos">Eventos</a>
+        <a href="/contato">Contato</a>
+        <a href="/contato#vagas">Trabalhe conosco</a>
+        <a href="https://app.gruposekron.com/" target="_blank" rel="noopener">Área do cliente <span class="f-ext">↗</span></a>
+      </nav>
+
+      <nav class="f-col" aria-label="Serviços">
+        <h4>Serviços</h4>
+        <a href="/servicos/portaria-remota">Portaria remota</a>
+        <a href="/servicos/identificacao-facial">Identificação facial</a>
+        <a href="/servicos/monitoramento-24-horas">Monitoramento 24h</a>
+        <a href="/servicos/vigilancia-armada">Vigilância armada</a>
+        <a href="/servicos/portaria">Portaria 24h</a>
+        <a href="/servicos/vigia-ronda">Vigia e ronda</a>
+        <a href="/servicos/software-condominial">Software condominial</a>
+        <a href="/servicos/limpeza-e-conservacao">Limpeza e conservação</a>
+      </nav>
+
+      <div class="f-col f-contact">
+        <h4>Contato</h4>
+        <span class="f-label">Telefone</span>
+        <a href="tel:+554133441642" class="f-big">(41) 3344-1642</a>
+        <span class="f-label">WhatsApp</span>
+        <a href="https://wa.me/554198750995" target="_blank" rel="noopener" class="f-big">(41) 99875-0995</a>
+        <span class="f-status"><span class="live-dot"></span>Central 24h online agora</span>
+        <span class="f-label f-label--gap">Bases</span>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Vicente%20Costa%2055%20Alto%20Boqueir%C3%A3o%20Curitiba%20PR" target="_blank" rel="noopener" class="f-addr"><strong>Boqueirão</strong>Rua Vicente Costa, 55</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Oliveira%20Viana%20932%20Hauer%20Curitiba%20PR" target="_blank" rel="noopener" class="f-addr"><strong>Hauer</strong>Rua Oliveira Viana, 932</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Grupo Sekron. Todos os direitos reservados.</span>
+      <span class="f-legal"><a href="#">Política de Privacidade</a><a href="#">Termos de Serviço</a></span>
+      <button type="button" class="f-top" id="toTop">Voltar ao topo <span aria-hidden="true">↑</span></button>
+    </div>
+
+    <!-- Espaço onde o brilho dourado "pousa" no fim da página; a marca aparece recortada contra a luz -->
+    <div class="f-glow-space" aria-hidden="true">
+      <div class="f-wordmark">SEKRON</div>
+    </div>
+    <!-- Brilho preso ao rodapé da tela; sobe conforme a rolagem chega ao fim (desenhado pelo main.js) -->
+    <div class="f-glow" id="fGlow" aria-hidden="true"></div>
+  </footer>
+
+  <a href="https://wa.me/554198750995" class="wa-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.1z" fill="currentColor" stroke="none"/></svg>
+  </a>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js?v=20261125b"></script>
+</body>
+</html>
